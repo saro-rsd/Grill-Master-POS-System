@@ -2,7 +2,7 @@ import { createContext } from "react";
 import { useState } from "react";
 import type { ReactNode } from "react";
 import type { User } from "../types/User";
-import { users } from "../data/users";  
+import { users } from "../data/users";
 
 interface AuthContextType {
   user: User | null;
@@ -15,16 +15,17 @@ export const AuthContext = createContext<AuthContextType | undefined>(
 );
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [user, setUser] = useState<User | null>(()=>{
-    const saved = localStorage.getItem("user");
+  const [user, setUser] = useState<User | null>(() => {
+    const saved = sessionStorage.getItem("user");
     return saved ? (JSON.parse(saved) as User) : null;
   });
 
-  const login = (username: string, password: string) : User | null => {
+  const login = (username: string, password: string): User | null => {
     const foundUser = users.find((u) => u.username === username);
 
     if (foundUser && password === "1234") {
       setUser(foundUser);
+      sessionStorage.setItem("user", JSON.stringify(foundUser));
       return foundUser;
     }
     return null;
@@ -32,12 +33,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const logout = () => {
     setUser(null);
-    localStorage.removeItem("user");
+    sessionStorage.removeItem("user");
   };
 
   return (
-    <AuthContext.Provider value={{user, login, logout}}>
-        {children}
+    <AuthContext.Provider value={{ user, login, logout }}>
+      {children}
     </AuthContext.Provider>
   );
 }

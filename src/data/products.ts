@@ -83,7 +83,7 @@ export const products: Product[] = [
     available: true,
   },
   {
-    id: "p10",
+    id: "p010",
     name: "Steaming Coffee with Golden Accents",
     price: 500,
     category: "drink",

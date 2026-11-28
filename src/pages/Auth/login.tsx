@@ -18,7 +18,6 @@ export default function Login() {
 
   useEffect(() => {
     logout();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const navigate = useNavigate();
