@@ -35,3 +35,29 @@ function matchesSearch(order: Order, search: string): boolean {
     order.items.some((item) => item.name.toLowerCase().includes(search))
   );
 }
+
+export function filterOrders(
+  orders: Order[],
+  filter: OrderFilter,
+  now = new Date(),
+): Order[] {
+  const search = filter.search.trim().toLowerCase();
+
+  return orders
+    .filter(
+      (order) => filter.status === "all" || order.status === filter.status,
+    )
+    .filter((order) => inRange(order.date, filter.range, now))
+    .filter((order) => !search || matchesSearch(order, search))
+    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+}
+
+export function summarize(orders: Order[]) {
+  const completed = orders.filter((order) => order.status === "completed");
+
+  return {
+    count: orders.length,
+    completedCount: completed.length,
+    sales: completed.reduce((sum, order) => sum + order.total, 0),
+  };
+}
