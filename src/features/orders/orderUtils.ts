@@ -1,4 +1,4 @@
-import { users } from "../../data/users";
+import type { User } from "../../types/User";
 import type { Order, OrderStatus } from "../../types/Order";
 import { isSameDay } from "../../util/dateUtil";
 
@@ -11,11 +11,11 @@ export interface OrderFilter {
   range: DateRange;
 }
 
-export function getUserName(id: string | undefined): string {
+export function getUserName(users: User[], id: string | undefined): string {
   return users.find((user) => user.id === id)?.name ?? "-";
 }
 
-function inRange(iso: string, range: DateRange, now: Date): boolean {
+export function inRange(iso: string, range: DateRange, now: Date): boolean {
   if (range === "all") return true;
   if (range === "today") return isSameDay(iso, now);
 
@@ -25,13 +25,13 @@ function inRange(iso: string, range: DateRange, now: Date): boolean {
   return new Date(iso) >= from;
 }
 
-function matchesSearch(order: Order, search: string): boolean {
+function matchesSearch(order: Order, search: string, users: User[]): boolean {
   const token = search.replace("#", "");
 
   return (
     String(order.token) === token ||
     order.id.toLowerCase().includes(search) ||
-    getUserName(order.cashierID).toLowerCase().includes(search) ||
+    getUserName(users, order.cashierID).toLowerCase().includes(search) ||
     order.items.some((item) => item.name.toLowerCase().includes(search))
   );
 }
@@ -39,6 +39,7 @@ function matchesSearch(order: Order, search: string): boolean {
 export function filterOrders(
   orders: Order[],
   filter: OrderFilter,
+  users: User[],
   now = new Date(),
 ): Order[] {
   const search = filter.search.trim().toLowerCase();
@@ -48,7 +49,7 @@ export function filterOrders(
       (order) => filter.status === "all" || order.status === filter.status,
     )
     .filter((order) => inRange(order.date, filter.range, now))
-    .filter((order) => !search || matchesSearch(order, search))
+    .filter((order) => !search || matchesSearch(order, search, users))
     .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 }
 
