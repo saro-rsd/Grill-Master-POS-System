@@ -1,3 +1,10 @@
-export default function AdminDashboard () {
-    return <h1>404 - Page not found</h1>
-}
+import { Banknote, ClipboardList, Clock, TriangleAlert } from "lucide-react";
+import LowStockList from "../../features/dashboard/LowStockList";
+import RecentOrders from "../../features/dashboard/RecentOrders";
+import SalesChart from "../../features/dashboard/SalesChart";
+import StatCard from "../../features/dashboard/StatCard";
+import TopSellingProducts from "../../features/dashboard/TopSellingProducts";
+import { getDashboardStats } from "../../features/dashboard/dashboardUtils";
+import { useOrders } from "../../hooks/useOrders";
+import { useProducts } from "../../hooks/useProducts";
+import { formatPrice } from "../../util/currency";
