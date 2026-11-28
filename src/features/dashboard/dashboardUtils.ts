@@ -27,3 +27,33 @@ export function percentChange(current: number, previous: number): number | null 
   return Math.round(((current - previous) / previous) * 100);
 }
 
+export function getLowStock(products: Product[]): Product[] {
+  return products
+    .filter((product) => product.stock <= LOW_STOCK_LIMIT)
+    .sort((a, b) => a.stock - b.stock);
+}
+
+export function getDashboardStats(
+  orders: Order[],
+  products: Product[],
+  now = new Date(),
+) {
+  const yesterday = new Date(now);
+  yesterday.setDate(now.getDate() - 1);
+
+  const today = completedOn(orders, now);
+  const before = completedOn(orders, yesterday);
+
+  const salesToday = today.reduce((sum, order) => sum + order.total, 0);
+  const salesBefore = before.reduce((sum, order) => sum + order.total, 0);
+
+  return {
+    salesToday,
+    ordersToday: today.length,
+    salesTrend: percentChange(salesToday, salesBefore),
+    ordersTrend: percentChange(today.length, before.length),
+    activeOrders: orders.filter((order) => order.status === "pending").length,
+    lowStockCount: getLowStock(products).length,
+  };
+}
+
