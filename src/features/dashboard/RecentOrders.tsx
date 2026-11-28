@@ -32,4 +32,64 @@ export default function RecentOrders({ orders, className }: RecentOrdersProps) {
     </Link>
   );
 
-  
+  return (
+    <Panel
+      title="Recent Orders"
+      icon={Receipt}
+      action={viewAll}
+      className={className}
+    >
+      {recent.length === 0 ? (
+        <p className="text-gray-400">No orders yet</p>
+      ) : (
+        <div className="overflow-x-auto">
+          <table className="w-full text-left text-sm">
+            <thead className="text-gray-400">
+              <tr className="border-b border-line">
+                <th className="pb-2 font-medium">Token</th>
+                <th className="pb-2 font-medium">Items</th>
+                <th className="pb-2 font-medium">Type</th>
+                <th className="pb-2 font-medium">Total</th>
+                <th className="pb-2 font-medium">Time</th>
+                <th className="pb-2 font-medium">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              {recent.map((order) => (
+                <tr
+                  key={order.id}
+                  className="border-b border-line/60 last:border-0"
+                >
+                  <td className="py-3 font-display text-lg font-semibold">
+                    #{order.token}
+                  </td>
+                  <td className="max-w-52 truncate py-3 pr-3">
+                    {order.items
+                      .map((item) => `${item.quantity_number}× ${item.name}`)
+                      .join(", ")}
+                  </td>
+                  <td className="py-3 pr-3">
+                    {ORDER_TYPE_LABELS[order.orderType]}
+                  </td>
+                  <td className="py-3 pr-3 font-semibold text-gold">
+                    {formatPrice(order.total)}
+                  </td>
+                  <td className="py-3 pr-3 whitespace-nowrap text-gray-400">
+                    {formatOrderTime(order.date)}
+                  </td>
+                  <td className="py-3">
+                    <span
+                      className={`rounded-full px-2.5 py-1 text-xs font-semibold capitalize ${statusStyle[order.status]}`}
+                    >
+                      {order.status}
+                    </span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </Panel>
+  );
+}
