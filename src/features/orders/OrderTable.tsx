@@ -3,6 +3,7 @@ import { ORDER_TYPE_LABELS } from "../../util/constants";
 import { formatPrice } from "../../util/currency";
 import { formatOrderTime } from "../../util/dateUtil";
 import { getUserName } from "./orderUtils";
+import { useUsers } from "../../hooks/useUsers";
 
 interface OrderTableProps {
   orders: Order[];
@@ -16,6 +17,7 @@ const statusStyle: Record<OrderStatus, string> = {
 };
 
 export default function OrderTable({ orders, onSelect }: OrderTableProps) {
+  const { users } = useUsers();
   if (orders.length === 0) {
     return (
       <div className="rounded-xl border border-line bg-card p-10 text-center text-gray-400">
@@ -58,7 +60,9 @@ export default function OrderTable({ orders, onSelect }: OrderTableProps) {
                 <td className="whitespace-nowrap px-4 py-3 text-gray-300">
                   {formatOrderTime(order.date)}
                 </td>
-                <td className="px-4 py-3">{getUserName(order.cashierID)}</td>
+                <td className="px-4 py-3">
+                  {getUserName(users, order.cashierID)}
+                </td>
                 <td className="px-4 py-3">
                   {itemCount} {itemCount === 1 ? "item" : "items"}
                 </td>

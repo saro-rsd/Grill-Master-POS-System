@@ -7,6 +7,7 @@ import OrderTable from "./OrderTable";
 import { filterOrders, summarize } from "./orderUtils";
 import type { DateRange, OrderFilter } from "./orderUtils";
 
+
 interface OrdersViewProps {
   title: string;
   orders: Order[];
