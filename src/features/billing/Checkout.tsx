@@ -1,39 +1,168 @@
 import { useState } from "react";
 import type { FormEvent } from "react";
-import { Banknote, CreditCard } from "lucide-react";
+import {
+  Banknote,
+  CreditCard,
+  Bike,
+  ShoppingBag,
+  Utensils,
+} from "lucide-react";
+
+import type { LucideIcon } from "lucide-react";
 import Modal from "../../components/Modal";
-import type { PaymentMethod } from "../../types/Order";
+import type {
+  CheckoutResult,
+  PaymentMethod,
+  OrderType,
+} from "../../types/Order";
+
 import { formatPrice } from "../../util/currency";
+import {
+  MAX_DISCOUNT_PERCENT,
+  ORDER_TYPE_LABELS,
+  QUICK_CASH_NOTES,
+} from "../../util/constants";
+
+import { calculateDiscount } from "./billingUtils";
+import type { DiscountMode } from "./billingUtils";
 
 interface CheckProps {
-  total: number;
+  subtotal: number;
   onClose: () => void;
-  onConfirm: (method: PaymentMethod, received: number) => void;
+  onConfirm: (result: CheckoutResult) => void;
 }
 
-export default function Checkout({ total, onClose, onConfirm }: CheckProps) {
+const orderTypes: { value: OrderType; icon: LucideIcon }[] = [
+  { value: "dine-in", icon: Utensils },
+  { value: "takeaway", icon: ShoppingBag },
+  { value: "delivery", icon: Bike },
+];
+
+const choiceClass = (active: boolean) =>
+  `flex items-center justify-center gap-2 rounded-lg border py-3 font-display text-lg font-semibold transition-colors ${
+    active
+      ? "border-gold bg-gold text-black"
+      : "border-line bg-raised hover:border-gold"
+  }`;
+
+const inputClass =
+  "w-full rounded-lg border border-line bg-card px-4 py-3 font-display text-2xl text-white outline-none transition focus:border-gold focus:ring-2 focus:ring-gold/30";
+
+const quickClass =
+  "rounded-lg border border-line bg-raised py-2 font-display text-lg font-semibold transition-colors hover:border-gold hover:text-gold active:scale-95";
+
+export default function Checkout({ subtotal, onClose, onConfirm }: CheckProps) {
+  const [orderType, setOrderType] = useState<OrderType>("dine-in");
   const [method, setMethod] = useState<PaymentMethod>("cash");
+  const [discountMode, setDiscountMode] = useState<DiscountMode>("percent");
+  const [discountInput, setDiscountInput] = useState("");
   const [received, setReceived] = useState("");
 
+  const { amount: discount, limited } = calculateDiscount(
+    subtotal,
+    discountMode,
+    Number(discountInput),
+  );
+
+  const maxDiscount = Math.round((subtotal * MAX_DISCOUNT_PERCENT) / 100);
+
+  const total = subtotal - discount;
   const isCash = method === "cash";
   const receivedAmount = Number(received);
   const balance = receivedAmount - total;
   const canConfirm = !isCash || receivedAmount >= total;
 
+  const switchDiscountMode = (mode: DiscountMode) => {
+    setDiscountMode(mode);
+    setDiscountInput("");
+  };
+
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!canConfirm) return;
-    onConfirm(method, isCash ? receivedAmount : total);
+    onConfirm({
+      method,
+      received: isCash ? receivedAmount : total,
+      orderType,
+      discount,
+    });
   };
 
   return (
     <Modal isOpen onClose={onClose} title="Checkout">
       <form onSubmit={handleSubmit} className="space-y-5">
-        <div className="flex items-center justify-between">
-          <span className="text-gray-400">Total</span>
-          <span className="font-display text-3xl font-bold text-gold">
-            {formatPrice(total)}
-          </span>
+        <div className="grid grid-cols-3 gap-3">
+          {orderTypes.map(({ value, icon: Icon }) => (
+            <button
+              key={value}
+              type="button"
+              aria-pressed={orderType === value}
+              onClick={() => setOrderType(value)}
+              className={choiceClass(orderType === value)}
+            >
+              <Icon size={18} />
+              {ORDER_TYPE_LABELS[value]}
+            </button>
+          ))}
+        </div>
+
+        <div className="space-y-2">
+          <div className="flex items-center justify-between">
+            <label htmlFor="discount" className="text-gray-400">
+              Discount
+            </label>
+            <div className="inline-flex overflow-hidden rounded-lg border border-line">
+              {(["percent", "fixed"] as DiscountMode[]).map((mode) => (
+                <button
+                  key={mode}
+                  type="button"
+                  onClick={() => switchDiscountMode(mode)}
+                  className={`px-4 py-1 font-display text-lg font-semibold transition-colors ${
+                    discountMode === mode
+                      ? "bg-gold text-black"
+                      : "hover:bg-raised"
+                  }`}
+                >
+                  {mode === "percent" ? "%" : "Rs."}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <input
+            id="discount"
+            type="number"
+            min={0}
+            inputMode="numeric"
+            value={discountInput}
+            onChange={(e) => setDiscountInput(e.target.value)}
+            placeholder="0"
+            className={inputClass}
+          />
+
+          {limited && (
+            <p className="text-sm text-amber-400">
+              Maximum discount is {MAX_DISCOUNT_PERCENT}% (
+              {formatPrice(maxDiscount)})
+            </p>
+          )}
+        </div>
+
+        <div className="space-y-1 border-t border-line pt-4">
+          <div className="flex items-center justify-between text-gray-400">
+            <span>Subtotal</span>
+            <span>{formatPrice(subtotal)}</span>
+          </div>
+          <div className="flex items-center justify-between text-gray-400">
+            <span>Discount</span>
+            <span>- {formatPrice(discount)}</span>
+          </div>
+          <div className="flex items-center justify-between">
+            <span className="text-lg">Total</span>
+            <span className="font-display text-3xl font-bold text-gold">
+              {formatPrice(total)}
+            </span>
+          </div>
         </div>
 
         <div className="grid grid-cols-2 gap-3">
@@ -41,11 +170,7 @@ export default function Checkout({ total, onClose, onConfirm }: CheckProps) {
             type="button"
             aria-pressed={isCash}
             onClick={() => setMethod("cash")}
-            className={`flex items-center justify-center gap-2 rounded-lg border py-3 font-display text-lg font-semibold transition-colors ${
-              isCash
-                ? "border-gold bg-gold text-black"
-                : "border-line bg-raised hover:border-gold"
-            }`}
+            className={choiceClass(isCash)}
           >
             <Banknote size={20} />
             Cash
@@ -55,11 +180,7 @@ export default function Checkout({ total, onClose, onConfirm }: CheckProps) {
             type="button"
             aria-pressed={!isCash}
             onClick={() => setMethod("card")}
-            className={`flex items-center justify-center gap-2 rounded-lg border py-3 font-display text-lg font-semibold transition-colors ${
-              !isCash
-                ? "border-gold bg-gold text-black"
-                : "border-line bg-raised hover:border-gold"
-            }`}
+            className={choiceClass(!isCash)}
           >
             <CreditCard size={20} />
             Card
@@ -80,8 +201,35 @@ export default function Checkout({ total, onClose, onConfirm }: CheckProps) {
               value={received}
               onChange={(e) => setReceived(e.target.value)}
               placeholder="0"
-              className="w-full rounded-lg border border-line bg-card px-4 py-3 font-display text-2xl text-white outline-none transition focus:border-gold focus:ring-2 focus:ring-gold/30"
+              className={inputClass}
             />
+
+            <div className="grid grid-cols-3 gap-2">
+              <button
+                type="button"
+                onClick={() => setReceived(String(total))}
+                className={quickClass}
+              >
+                Exact
+              </button>
+              {QUICK_CASH_NOTES.map((note) => (
+                <button
+                  key={note}
+                  type="button"
+                  onClick={() => setReceived(String(receivedAmount + note))}
+                  className={quickClass}
+                >
+                  + {note.toLocaleString("en-US")}
+                </button>
+              ))}
+              <button
+                type="button"
+                onClick={() => setReceived("")}
+                className={quickClass}
+              >
+                Clear
+              </button>
+            </div>
 
             {received !== "" && (
               <p
