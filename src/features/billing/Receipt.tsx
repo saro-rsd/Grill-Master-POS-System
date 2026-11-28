@@ -2,6 +2,7 @@ import { Printer } from "lucide-react";
 import Modal from "../../components/Modal";
 import { users } from "../../data/users";
 import type { Order } from "../../types/Order";
+import { ORDER_TYPE_LABELS } from "../../util/constants";
 import { formatPrice } from "../../util/currency";
 
 interface ReceiptProps {
@@ -19,6 +20,16 @@ export default function Receipt({ order, onClose }: ReceiptProps) {
         className="rounded-lg bg-white p-5 font-mono text-sm text-black"
       >
         <p className="text-center text-lg font-bold">Grill Master</p>
+
+        <div className="my-3 border-t border-dashed border-black" />
+
+        <div className="text-center">
+          <p className="text-xs uppercase tracking-widest">Token</p>
+          <p className="text-5xl font-bold">{order.token}</p>
+          <p className="mt-1 font-semibold">
+            {ORDER_TYPE_LABELS[order.orderType]}
+          </p>
+        </div>
 
         <div className="my-3 border-t border-dashed border-black" />
 
@@ -46,6 +57,18 @@ export default function Receipt({ order, onClose }: ReceiptProps) {
         <div className="my-3 border-t border-dashed border-black" />
 
         <div className="space-y-0.5">
+          {order.discount > 0 && (
+            <>
+              <p className="flex justify-between">
+                <span>Subtotal</span>
+                <span>{formatPrice(order.subtotal)}</span>
+              </p>
+              <p className="flex justify-between">
+                <span>Discount</span>
+                <span>- {formatPrice(order.discount)}</span>
+              </p>
+            </>
+          )}
           <p className="flex justify-between text-base font-bold">
             <span>Total</span>
             <span>{formatPrice(order.total)}</span>
