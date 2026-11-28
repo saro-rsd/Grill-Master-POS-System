@@ -8,6 +8,7 @@ import { useLocalStorage } from "../hooks/useLocalStorage";
 interface ProductContextType {
   products: Product[];
   reduceStock: (items: CartItem[]) => void;
+  restoreStock: (items: CartItem[]) => void;
 }
 
 export const ProductContext = createContext<ProductContextType | undefined>(
@@ -32,8 +33,20 @@ export function ProductProvider({ children }: { children: ReactNode }) {
       }),
     );
 
+  const restoreStock = (items: CartItem[]) =>
+    setProducts((prev) =>
+      prev.map((product) => {
+        const returned = items.find((item) => item.id === product.id);
+        if (!returned) return product;
+        return {
+          ...product,
+          stock: product.stock + returned.quantity_number,
+        };
+      }),
+    );
+
   return (
-    <ProductContext.Provider value={{ products, reduceStock }}>
+    <ProductContext.Provider value={{ products, reduceStock, restoreStock }}>
       {children}
     </ProductContext.Provider>
   );
