@@ -14,3 +14,16 @@ export interface TopProduct {
   image: string;
   sold: number;
 }
+
+
+function completedOn(orders: Order[], day: Date): Order[] {
+  return orders.filter(
+    (order) => order.status === "completed" && isSameDay(order.date, day),
+  );
+}
+
+export function percentChange(current: number, previous: number): number | null {
+  if (previous === 0) return null;
+  return Math.round(((current - previous) / previous) * 100);
+}
+
