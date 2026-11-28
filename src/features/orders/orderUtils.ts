@@ -1,6 +1,6 @@
 import { users } from "../../data/users";
 import type { Order, OrderStatus } from "../../types/Order";
-import { isSameDay } from "../../util/dateUtils";
+import { isSameDay } from "../../util/dateUtil";
 
 export type StatusFilter = OrderStatus | "all";
 export type DateRange = "today" | "7d" | "all";
@@ -23,4 +23,15 @@ function inRange(iso: string, range: DateRange, now: Date): boolean {
   from.setDate(now.getDate() - 6);
   from.setHours(0, 0, 0, 0);
   return new Date(iso) >= from;
+}
+
+function matchesSearch(order: Order, search: string): boolean {
+  const token = search.replace("#", "");
+
+  return (
+    String(order.token) === token ||
+    order.id.toLowerCase().includes(search) ||
+    getUserName(order.cashierID).toLowerCase().includes(search) ||
+    order.items.some((item) => item.name.toLowerCase().includes(search))
+  );
 }
