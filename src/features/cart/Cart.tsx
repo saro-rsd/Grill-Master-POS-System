@@ -8,6 +8,7 @@ import { useAuth } from "../../hooks/useAuth";
 import { useOrders } from "../../hooks/useOrders";
 import { useProducts } from "../../hooks/useProducts";
 import type { Order, PaymentMethod } from "../../types/Order";
+import Receipt from "../billing/Receipt";
 
 export default function Cart() {
   const { items, subtotal, changeQty, removeItem, clearCart } = useCart();
@@ -16,7 +17,9 @@ export default function Cart() {
   const { addOrder } = useOrders();
   const { reduceStock } = useProducts();
 
-  const handleConfirm = (method: PaymentMethod) => {
+  const [placeOrder, setPlaceOrder] = useState<Order | null>(null);
+
+  const handleConfirm = (method: PaymentMethod, received: number) => {
     if (!user) return;
 
     const order: Order = {
@@ -27,11 +30,13 @@ export default function Cart() {
       cashierID: user.id,
       date: new Date().toISOString(),
       status: "completed",
+      received,
     };
     addOrder(order);
     reduceStock(items);
     clearCart();
     setCheckoutOpen(false);
+    setPlaceOrder(order);
   };
 
   const isEmpty = items.length === 0;
@@ -92,6 +97,9 @@ export default function Cart() {
           onClose={() => setCheckoutOpen(false)}
           onConfirm={handleConfirm}
         />
+      )}
+      {placeOrder && (
+        <Receipt order={placeOrder} onClose={() => setPlaceOrder(null)} />
       )}
     </aside>
   );
