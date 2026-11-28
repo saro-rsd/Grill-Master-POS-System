@@ -6,3 +6,10 @@ import { formatPrice } from "../../util/currency";
 interface ReceiptViewProps {
   order: Order;
 }
+
+
+export default function ReceiptView({ order }: ReceiptViewProps) {
+  const cashier = users.find((u) => u.id === order.cashierID);
+
+  
+}
