@@ -8,3 +8,11 @@ import { getDashboardStats } from "../../features/dashboard/dashboardUtils";
 import { useOrders } from "../../hooks/useOrders";
 import { useProducts } from "../../hooks/useProducts";
 import { formatPrice } from "../../util/currency";
+
+export default function AdminDashboard() {
+  const { orders } = useOrders();
+  const { products } = useProducts();
+
+  const stats = getDashboardStats(orders, products);
+
+  
