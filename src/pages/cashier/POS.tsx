@@ -1,21 +1,16 @@
 import { useState } from "react";
 import CategoryTabs from "../../components/products/CategoryTabs";
 import ProductGrid from "../../components/products/ProductGrid";
-import { products } from "../../data/products";
 import type { CategoryFilter } from "../../types/Product";
 import Cart from "../../features/cart/Cart";
 import { useCart } from "../../hooks/useCart";
-import { useOrders } from "../../hooks/useOrders";
-
+import { useProducts } from "../../hooks/useProducts";
 
 
 export default function POS() {
   const [category, setCategory] = useState<CategoryFilter>("all");
   const { addItem } = useCart();
-
-  const { orders } = useOrders();      // ← function eka ATHULE, useCart() ekata langa
-  console.log(orders.length);  
-
+  const { products } = useProducts();
 
   const visibleProducts =
     category === "all"

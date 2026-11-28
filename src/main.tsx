@@ -11,15 +11,18 @@ import { AuthProvider } from "./context/AuthContext.tsx";
 import { BrowserRouter } from "react-router-dom";
 import { CartProvider } from "./context/CartContext.tsx";
 import { OrderProvider } from "./context/OrderContext.tsx";
+import { ProductProvider } from "./context/ProductContext.tsx";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <BrowserRouter>
       <CartProvider>
         <OrderProvider>
-          <AuthProvider>
-            <App />
-          </AuthProvider>
+          <ProductProvider>
+            <AuthProvider>
+              <App />
+            </AuthProvider>
+          </ProductProvider>
         </OrderProvider>
       </CartProvider>
     </BrowserRouter>
