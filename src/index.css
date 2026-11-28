@@ -56,3 +56,21 @@ body {
     scrollbar-color: var(--color-line) transparent;
   }
 }
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  #receipt,
+  #receipt * {
+    visibility: visible;
+  }
+
+  #receipt {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 80mm;
+  }
+}

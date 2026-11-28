@@ -49,7 +49,7 @@ export default function Login() {
       <div className="flex items-center justify-center p-6">
         <form
           onSubmit={handleSubmit}
-          className="bg-white p-8 rounded-lg shadow w-80 space-y-4"
+          className="w-full max-w-sm space-y-4 rounded-2xl border border-line bg-panel p-8 shadow-2xl"
         >
           <img
             src="/images/logo.png"
