@@ -84,3 +84,27 @@ export function getDailySales(
   return result;
 }
 
+export function getTopSelling(orders: Order[], limit = 5): TopProduct[] {
+  const sold = new Map<string, TopProduct>();
+
+  orders
+    .filter((order) => order.status === "completed")
+    .forEach((order) => {
+      order.items.forEach((item) => {
+        const existing = sold.get(item.id);
+
+        if (existing) {
+          existing.sold += item.quantity_number;
+        } else {
+          sold.set(item.id, {
+            id: item.id,
+            name: item.name,
+            image: item.image,
+            sold: item.quantity_number,
+          });
+        }
+      });
+    });
+
+  return [...sold.values()].sort((a, b) => b.sold - a.sold).slice(0, limit);
+}
