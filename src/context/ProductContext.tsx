@@ -7,6 +7,9 @@ import { useLocalStorage } from "../hooks/useLocalStorage";
 
 interface ProductContextType {
   products: Product[];
+  addProduct: (product: Product) => void;
+  updateProduct: (id: string, changes: Partial<Omit<Product, "id">>) => void;
+  deleteProduct: (id: string) => void;
   reduceStock: (items: CartItem[]) => void;
   restoreStock: (items: CartItem[]) => void;
 }
@@ -20,6 +23,19 @@ export function ProductProvider({ children }: { children: ReactNode }) {
     "products",
     mockProducts,
   );
+
+  const addProduct = (product: Product) =>
+    setProducts((prev) => [...prev, product]);
+
+  const updateProduct = (id: string, changes: Partial<Omit<Product, "id">>) =>
+    setProducts((prev) =>
+      prev.map((product) =>
+        product.id === id ? { ...product, ...changes } : product,
+      ),
+    );
+
+  const deleteProduct = (id: string) =>
+    setProducts((prev) => prev.filter((product) => product.id !== id));
 
   const reduceStock = (items: CartItem[]) =>
     setProducts((prev) =>
@@ -46,7 +62,16 @@ export function ProductProvider({ children }: { children: ReactNode }) {
     );
 
   return (
-    <ProductContext.Provider value={{ products, reduceStock, restoreStock }}>
+    <ProductContext.Provider
+      value={{
+        products,
+        addProduct,
+        updateProduct,
+        deleteProduct,
+        reduceStock,
+        restoreStock,
+      }}
+    >
       {children}
     </ProductContext.Provider>
   );
