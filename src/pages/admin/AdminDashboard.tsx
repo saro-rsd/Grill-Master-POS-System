@@ -15,4 +15,42 @@ export default function AdminDashboard() {
 
   const stats = getDashboardStats(orders, products);
 
-  
+  return (
+    <div className="space-y-4">
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <StatCard
+          label="Today's Sales"
+          value={formatPrice(stats.salesToday)}
+          icon={Banknote}
+          trend={stats.salesTrend}
+        />
+        <StatCard
+          label="Today's Orders"
+          value={String(stats.ordersToday)}
+          icon={ClipboardList}
+          trend={stats.ordersTrend}
+        />
+        <StatCard
+          label="Active Orders"
+          value={String(stats.activeOrders)}
+          icon={Clock}
+        />
+        <StatCard
+          label="Low Stock Items"
+          value={String(stats.lowStockCount)}
+          icon={TriangleAlert}
+        />
+      </div>
+
+      <div className="grid gap-4 lg:grid-cols-3">
+        <SalesChart orders={orders} className="lg:col-span-2" />
+        <TopSellingProducts orders={orders} />
+      </div>
+
+      <div className="grid gap-4 lg:grid-cols-3">
+        <RecentOrders orders={orders} className="lg:col-span-2" />
+        <LowStockList products={products} />
+      </div>
+    </div>
+  );
+}
