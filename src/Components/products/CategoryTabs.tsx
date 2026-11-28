@@ -31,7 +31,7 @@ export default function CategoryTabs({
               : "bg-raised text-white hover:bg-line"
           }`}
         >
-          <span className="text-x1"><tab.icon size={20} /></span>
+          <span className="text-xl"><tab.icon size={20} /></span>
           {tab.label}
         </button>
       ))}

@@ -53,7 +53,7 @@ export default function CartItemRow({
       <div className="flex flex-col items-end gap-2">
         <button
           onClick={() => onRemove(item.id)}
-          className="text-rd-500 hover:text-red-400"
+          className="text-red-500 hover:text-red-400"
         >
           <Trash2 size={16} />
         </button>
