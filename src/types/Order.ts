@@ -17,11 +17,14 @@ export interface Order {
   date: string;
   status: OrderStatus;
   received?: number;
+  cancelReason?: string;
+  canceledBy?: string;
+  canceledAt?: string;
 }
 
 export interface CheckoutResult {
   method: PaymentMethod;
   received: number;
   orderType: OrderType;
-  discount:number;
+  discount: number;
 }
