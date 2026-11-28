@@ -4,7 +4,11 @@ import { products } from "./products";
 export const orders: Order[] = [
   {
     id: "o001",
+    token: 1,
+    orderType: "dine-in",
     items: [{ ...products[0], quantity_number: 2 }],
+    subtotal: 2500,
+    discount: 0,
     total: 2500,
     paymentMethod: "cash",
     cashierID: "u002",
@@ -13,10 +17,14 @@ export const orders: Order[] = [
   },
   {
     id: "o002",
+    token: 2,
+    orderType: "takeaway",
     items: [
       { ...products[1], quantity_number: 1 },
       { ...products[7], quantity_number: 1 },
     ],
+    subtotal: 2150,
+    discount: 0,
     total: 2150,
     paymentMethod: "cash",
     cashierID: "u002",
@@ -25,10 +33,14 @@ export const orders: Order[] = [
   },
   {
     id: "o003",
+    token: 1,
+    orderType: "delivery",
     items: [
       { ...products[4], quantity_number: 2 },
       { ...products[6], quantity_number: 3 },
     ],
+    subtotal: 6150,
+    discount: 0,
     total: 6150,
     paymentMethod: "cash",
     cashierID: "u004",
@@ -37,7 +49,11 @@ export const orders: Order[] = [
   },
   {
     id: "o004",
+    token: 2,
+    orderType: "dine-in",
     items: [{ ...products[9], quantity_number: 1 }],
+    subtotal: 500,
+    discount: 0,
     total: 500,
     paymentMethod: "cash",
     cashierID: "u003",
@@ -46,10 +62,14 @@ export const orders: Order[] = [
   },
   {
     id: "o005",
+    token: 3,
+    orderType: "takeaway",
     items: [
       { ...products[8], quantity_number: 2 },
       { ...products[6], quantity_number: 5 },
     ],
+    subtotal: 3350,
+    discount: 0,
     total: 3350,
     paymentMethod: "cash",
     cashierID: "u003",
@@ -58,7 +78,11 @@ export const orders: Order[] = [
   },
   {
     id: "o006",
+    token: 1,
+    orderType: "dine-in",
     items: [{ ...products[4], quantity_number: 5 }],
+    subtotal: 11250,
+    discount: 0,
     total: 11250,
     paymentMethod: "cash",
     cashierID: "u004",
