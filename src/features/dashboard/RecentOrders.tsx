@@ -3,7 +3,7 @@ import { ArrowRight, Receipt } from "lucide-react";
 import type { Order, OrderStatus } from "../../types/Order";
 import { ORDER_TYPE_LABELS } from "../../util/constants";
 import { formatPrice } from "../../util/currency";
-import { formatOrderTime } from "../../util/dateUtils";
+import { formatOrderTime } from "../../util/dateUtil";
 import Panel from "./Panel";
 
 interface RecentOrdersProps {
