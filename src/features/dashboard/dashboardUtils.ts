@@ -57,3 +57,30 @@ export function getDashboardStats(
   };
 }
 
+export function getDailySales(
+  orders: Order[],
+  days: number,
+  now = new Date(),
+): DailySales[] {
+  const result: DailySales[] = [];
+
+  for (let i = days - 1; i >= 0; i--) {
+    const day = new Date(now);
+    day.setDate(now.getDate() - i);
+
+    const sales = completedOn(orders, day).reduce(
+      (sum, order) => sum + order.total,
+      0,
+    );
+
+    const label =
+      days <= 7
+        ? day.toLocaleDateString("en-US", { weekday: "short" })
+        : day.toLocaleDateString("en-GB", { day: "2-digit", month: "short" });
+
+    result.push({ label, sales });
+  }
+
+  return result;
+}
+
