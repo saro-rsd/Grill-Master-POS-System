@@ -35,7 +35,7 @@ export default function ProductCard({ product, onAdd }: ProductCardProps) {
           </span>
 
           {!outOfStock && (
-            <span className="grid h-8 w-8 place-items-center rounded-full bg-gold text-black">
+            <span className="grid h-8 w-8 place-items-center rounded-full border-2 border-gold text-gold transition duration-200 group-hover:rotate-90 group-hover:scale-110 group-hover:bg-gold group-hover:text-black">
               <Plus size={18} strokeWidth={3} />
             </span>
           )}

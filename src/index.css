@@ -14,7 +14,7 @@
 }
 
 body {
-  background-color: var(--color);
+  background-color: var(--color-page);
   color: rgb(10, 10, 10);
 }
 
