@@ -17,3 +17,19 @@ const statusStyle: Record<OrderStatus, string> = {
   canceled: "bg-red-500/15 text-red-400",
 };
 
+export default function RecentOrders({ orders, className }: RecentOrdersProps) {
+  const recent = [...orders]
+    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
+    .slice(0, 6);
+
+  const viewAll = (
+    <Link
+      to="/admin/orders"
+      className="flex items-center gap-1 text-sm font-semibold text-gold hover:underline"
+    >
+      View all
+      <ArrowRight size={16} />
+    </Link>
+  );
+
+  
