@@ -7,25 +7,35 @@ import Checkout from "../billing/Checkout";
 import { useAuth } from "../../hooks/useAuth";
 import { useOrders } from "../../hooks/useOrders";
 import { useProducts } from "../../hooks/useProducts";
-import type { Order, PaymentMethod } from "../../types/Order";
+import type { CheckoutResult, Order } from "../../types/Order";
+import { getNextToken } from "../billing/billingUtils";
 import Receipt from "../billing/Receipt";
 
 export default function Cart() {
   const { items, subtotal, changeQty, removeItem, clearCart } = useCart();
   const [checkoutOpen, setCheckoutOpen] = useState(false);
   const { user } = useAuth();
-  const { addOrder } = useOrders();
+  const { orders, addOrder } = useOrders();
   const { reduceStock } = useProducts();
 
   const [placeOrder, setPlaceOrder] = useState<Order | null>(null);
 
-  const handleConfirm = (method: PaymentMethod, received: number) => {
+  const handleConfirm = ({
+    method,
+    received,
+    orderType,
+    discount,
+  }: CheckoutResult) => {
     if (!user) return;
 
     const order: Order = {
       id: `o${Date.now()}`,
+      token: getNextToken(orders),
+      orderType,
       items,
-      total: subtotal,
+      subtotal,
+      discount,
+      total: subtotal - discount,
       paymentMethod: method,
       cashierID: user.id,
       date: new Date().toISOString(),
@@ -93,7 +103,7 @@ export default function Cart() {
       </div>
       {checkoutOpen && (
         <Checkout
-          total={subtotal}
+          subtotal={subtotal}
           onClose={() => setCheckoutOpen(false)}
           onConfirm={handleConfirm}
         />
