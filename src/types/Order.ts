@@ -11,4 +11,5 @@ export interface Order {
   cashierID: string;
   date: string;
   status: OrderStatus;
+  received?: number;
 }
