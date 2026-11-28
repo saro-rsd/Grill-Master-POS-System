@@ -7,6 +7,7 @@ import { useOrders } from "../../hooks/useOrders";
 import { useProducts } from "../../hooks/useProducts";
 import type { Order } from "../../types/Order";
 import { getUserName } from "./orderUtils";
+import { useUsers } from "../../hooks/useUsers";
 
 interface OrderDetailsProps {
   order: Order;
@@ -22,6 +23,7 @@ export default function OrderDetails({
   const { user } = useAuth();
   const { cancelOrder } = useOrders();
   const { restoreStock } = useProducts();
+  const { users } = useUsers();
 
   const [confirming, setConfirming] = useState(false);
   const [reason, setReason] = useState("");
@@ -44,7 +46,7 @@ export default function OrderDetails({
           <p className="font-semibold">This order was canceled</p>
           <p>Reason: {order.cancelReason ?? "-"}</p>
           <p className="text-red-300/70">
-            By {getUserName(order.canceledBy)}
+            By {getUserName(users, order.canceledBy)}
             {order.canceledAt &&
               ` on ${new Date(order.canceledAt).toLocaleString("en-GB")}`}
           </p>
