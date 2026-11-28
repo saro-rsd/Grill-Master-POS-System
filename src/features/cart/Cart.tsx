@@ -4,10 +4,35 @@ import { formatPrice } from "../../util/currency";
 import CartItemRow from "./CartItemRow";
 import { useState } from "react";
 import Checkout from "../billing/Checkout";
+import { useAuth } from "../../hooks/useAuth";
+import { useOrders } from "../../hooks/useOrders";
+import { useProducts } from "../../hooks/useProducts";
+import type { Order, PaymentMethod } from "../../types/Order";
 
 export default function Cart() {
   const { items, subtotal, changeQty, removeItem, clearCart } = useCart();
   const [checkoutOpen, setCheckoutOpen] = useState(false);
+  const { user } = useAuth();
+  const { addOrder } = useOrders();
+  const { reduceStock } = useProducts();
+
+  const handleConfirm = (method: PaymentMethod) => {
+    if (!user) return;
+
+    const order: Order = {
+      id: `o${Date.now()}`,
+      items,
+      total: subtotal,
+      paymentMethod: method,
+      cashierID: user.id,
+      date: new Date().toISOString(),
+      status: "completed",
+    };
+    addOrder(order);
+    reduceStock(items);
+    clearCart();
+    setCheckoutOpen(false);
+  };
 
   const isEmpty = items.length === 0;
 
@@ -65,10 +90,7 @@ export default function Cart() {
         <Checkout
           total={subtotal}
           onClose={() => setCheckoutOpen(false)}
-          onConfirm={(method, received) => {
-            console.log(method, received);
-            setCheckoutOpen(false);
-          }}
+          onConfirm={handleConfirm}
         />
       )}
     </aside>
