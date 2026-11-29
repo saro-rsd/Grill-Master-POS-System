@@ -1,5 +1,5 @@
 import type { Product } from "../../types/Product";
-import { LOW_STOCK_LIMIT } from "../../util/constants";
+import { useSettings } from "../../hooks/useSettings";
 import { formatPrice } from "../../util/currency";
 import { Plus } from "lucide-react";
 
@@ -9,8 +9,9 @@ interface ProductCardProps {
 }
 
 export default function ProductCard({ product, onAdd }: ProductCardProps) {
+  const { settings } = useSettings();
   const outOfStock = !product.available || product.stock === 0;
-  const lowStock = !outOfStock && product.stock <= LOW_STOCK_LIMIT;
+  const lowStock = !outOfStock && product.stock <= settings.lowStockLimit;
 
   return (
     <button
