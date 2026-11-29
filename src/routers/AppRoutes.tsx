@@ -12,6 +12,8 @@ import Unauthorized from "../pages/Unauthorized";
 import NotFound from "../pages/NotFound";
 import ProtectedRoute from "./ProtectedRoute";
 import MainLayout from "../components/layout/MainLayout";
+import AdminSettings from "../pages/admin/AdminSettings";
+import CashierSettings from "../pages/cashier/CahierSettings";
 
 export default function AppRoutes() {
   return (
@@ -31,6 +33,7 @@ export default function AppRoutes() {
         <Route path="/admin/orders" element={<OrderManagement />} />
         <Route path="/admin/reports" element={<SalesReports />} />
         <Route path="/admin/users" element={<UserManagement />} />
+        <Route path="/admin/settings" element={<AdminSettings />} />
       </Route>
 
       <Route
@@ -47,6 +50,7 @@ export default function AppRoutes() {
 
       <Route path="/unauthorized" element={<Unauthorized />} />
       <Route path="*" element={<NotFound />} />
+      <Route path="/pos/settings" element={<CashierSettings />} />
     </Routes>
   );
 }

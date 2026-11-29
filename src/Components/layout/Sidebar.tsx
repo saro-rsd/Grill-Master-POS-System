@@ -24,7 +24,7 @@ const menus: Record<Role, MenuItem[]> = {
     { label: "POS", path: "/pos", icon: ShoppingCart },
     { label: "Orders", path: "/pos/orders", icon: ClipboardList },
     { label: "Reports", path: "/pos/reports", icon: ChartColumn },
-    { label: "Setting", path: "/pos/setting", icon: Settings },
+    { label: "Setting", path: "/pos/settings", icon: Settings },
   ],
   admin: [
     { label: "Dashboard", path: "/admin", icon: LayoutDashboard },

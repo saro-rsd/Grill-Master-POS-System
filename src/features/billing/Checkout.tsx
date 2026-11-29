@@ -17,14 +17,11 @@ import type {
 } from "../../types/Order";
 
 import { formatPrice } from "../../util/currency";
-import {
-  MAX_DISCOUNT_PERCENT,
-  ORDER_TYPE_LABELS,
-  QUICK_CASH_NOTES,
-} from "../../util/constants";
+import { ORDER_TYPE_LABELS, QUICK_CASH_NOTES } from "../../util/constants";
 
 import { calculateDiscount } from "./billingUtils";
 import type { DiscountMode } from "./billingUtils";
+import { useSettings } from "../../hooks/useSettings";
 
 interface CheckProps {
   subtotal: number;
@@ -52,6 +49,8 @@ const quickClass =
   "rounded-lg border border-line bg-raised py-2 font-display text-lg font-semibold transition-colors hover:border-gold hover:text-gold active:scale-95";
 
 export default function Checkout({ subtotal, onClose, onConfirm }: CheckProps) {
+  const { settings } = useSettings();
+  const maxPercent = settings.maxDiscountPercent;
   const [orderType, setOrderType] = useState<OrderType>("dine-in");
   const [method, setMethod] = useState<PaymentMethod>("cash");
   const [discountMode, setDiscountMode] = useState<DiscountMode>("percent");
@@ -62,9 +61,10 @@ export default function Checkout({ subtotal, onClose, onConfirm }: CheckProps) {
     subtotal,
     discountMode,
     Number(discountInput),
+    maxPercent,
   );
 
-  const maxDiscount = Math.round((subtotal * MAX_DISCOUNT_PERCENT) / 100);
+  const maxDiscount = Math.round((subtotal * maxPercent) / 100);
 
   const total = subtotal - discount;
   const isCash = method === "cash";
@@ -142,7 +142,7 @@ export default function Checkout({ subtotal, onClose, onConfirm }: CheckProps) {
 
           {limited && (
             <p className="text-sm text-amber-400">
-              Maximum discount is {MAX_DISCOUNT_PERCENT}% (
+              Maximum discount is {maxPercent}% (
               {formatPrice(maxDiscount)})
             </p>
           )}

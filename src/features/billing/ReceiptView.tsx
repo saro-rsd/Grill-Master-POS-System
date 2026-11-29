@@ -2,6 +2,7 @@ import { useUsers } from "../../hooks/useUsers";
 import type { Order } from "../../types/Order";
 import { ORDER_TYPE_LABELS } from "../../util/constants";
 import { formatPrice } from "../../util/currency";
+import { useSettings } from "../../hooks/useSettings"; 
 
 interface ReceiptViewProps {
   order: Order;
@@ -9,6 +10,7 @@ interface ReceiptViewProps {
 
 export default function ReceiptView({ order }: ReceiptViewProps) {
   const { users } = useUsers();
+  const {settings} = useSettings();
   const cashier = users.find((u) => u.id === order.cashierID);
 
   return (
@@ -16,7 +18,8 @@ export default function ReceiptView({ order }: ReceiptViewProps) {
       id="receipt"
       className="rounded-lg bg-white p-5 font-mono text-sm text-black"
     >
-      <p className="text-center text-lg font-bold">Grill Master</p>
+      
+  <p className="text-center text-lg font-bold">{settings.shopName}</p>
 
       {order.status === "canceled" && (
         <p className="mt-1 text-center font-bold">*** CANCELED ***</p>

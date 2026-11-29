@@ -1,6 +1,6 @@
 import { createContext } from "react";
 import type { ReactNode } from "react";
-import type { Settings } from "../types/Settings";
+import type { Settings } from "../types/Setting";
 import { useLocalStorage } from "../hooks/useLocalStorage";
 import { LOW_STOCK_LIMIT, MAX_DISCOUNT_PERCENT } from "../util/constants";
 
