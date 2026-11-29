@@ -1,12 +1,12 @@
 import { useState } from "react";
 import type { Order } from "../../types/Order";
+import { useUsers } from "../../hooks/useUsers";
 import { formatPrice } from "../../util/currency";
 import OrderDetails from "./OrderDetails";
 import OrderFilters from "./OrderFilters";
 import OrderTable from "./OrderTable";
 import { filterOrders, summarize } from "./orderUtils";
 import type { DateRange, OrderFilter } from "./orderUtils";
-
 
 interface OrdersViewProps {
   title: string;
@@ -23,6 +23,7 @@ export default function OrdersView({
   canCancel,
   defaultRange,
 }: OrdersViewProps) {
+  const { users } = useUsers();
   const [filter, setFilter] = useState<OrderFilter>({
     search: "",
     status: "all",
@@ -31,7 +32,7 @@ export default function OrdersView({
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [limit, setLimit] = useState(PAGE_SIZE);
 
-  const filtered = filterOrders(orders, filter);
+  const filtered = filterOrders(orders, filter, users);
   const summary = summarize(filtered);
   const selected = orders.find((order) => order.id === selectedId);
 
