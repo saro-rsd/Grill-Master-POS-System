@@ -2,13 +2,15 @@ import { TriangleAlert } from "lucide-react";
 import type { Product } from "../../types/Product";
 import { getLowStock } from "./dashboardUtils";
 import Panel from "./Panel";
+import { useSettings } from "../../hooks/useSettings";
 
 interface LowStockListProps {
   products: Product[];
 }
 
 export default function LowStockList({ products }: LowStockListProps) {
-  const low = getLowStock(products).slice(0, 6);
+  const { settings } = useSettings();
+  const low = getLowStock(products, settings.lowStockLimit).slice(0, 6);
 
   return (
     <Panel title="Low Stock" icon={TriangleAlert}>

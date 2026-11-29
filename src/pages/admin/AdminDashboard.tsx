@@ -8,12 +8,14 @@ import { getDashboardStats } from "../../features/dashboard/dashboardUtils";
 import { useOrders } from "../../hooks/useOrders";
 import { useProducts } from "../../hooks/useProducts";
 import { formatPrice } from "../../util/currency";
+import { useSettings } from "../../hooks/useSettings";
 
 export default function AdminDashboard() {
   const { orders } = useOrders();
   const { products } = useProducts();
+  const { settings } = useSettings();
 
-  const stats = getDashboardStats(orders, products);
+  const stats = getDashboardStats(orders, products, settings.lowStockLimit);
 
   return (
     <div className="space-y-4">
