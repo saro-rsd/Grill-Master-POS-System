@@ -3,6 +3,7 @@ import { useState } from "react";
 import type { ReactNode } from "react";
 import type { User } from "../types/User";
 import { useUsers } from "../hooks/useUsers";
+import { DEFAULT_PASSWORD } from "../util/constants";
 
 interface AuthContextType {
   user: User | null;
@@ -24,10 +25,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const login = (username: string, password: string): User | null => {
     const foundUser = users.find((u) => u.username === username && u.active);
 
-    if (foundUser && password === "1234") {
-      setUser(foundUser);
-      sessionStorage.setItem("user", JSON.stringify(foundUser));
-      return foundUser;
+    if (foundUser && password === (foundUser.password ?? DEFAULT_PASSWORD)) {
+      const sessionUser: User = {
+        id: foundUser.id,
+        name: foundUser.name,
+        username: foundUser.username,
+        role: foundUser.role,
+        active: foundUser.active,
+      };
+      setUser(sessionUser);
+      sessionStorage.setItem("user", JSON.stringify(sessionUser));
+      return sessionUser;
     }
     return null;
   };

@@ -1,5 +1,7 @@
 import type { OrderType } from "../types/Order";
 
+export const DEFAULT_PASSWORD = "1234";
+
 export const LOW_STOCK_LIMIT = 5;
 
 export const MAX_DISCOUNT_PERCENT = 20;

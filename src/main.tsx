@@ -13,21 +13,24 @@ import { CartProvider } from "./context/CartContext.tsx";
 import { OrderProvider } from "./context/OrderContext.tsx";
 import { ProductProvider } from "./context/ProductContext.tsx";
 import { UserProvider } from "./context/UserContext.tsx";
+import { SettingsProvider } from "./context/SettingsContext.tsx";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <BrowserRouter>
-      <CartProvider>
-        <OrderProvider>
-          <ProductProvider>
-            <UserProvider>
-              <AuthProvider>
-                <App />
-              </AuthProvider>
-            </UserProvider>
-          </ProductProvider>
-        </OrderProvider>
-      </CartProvider>
+      <SettingsProvider>
+        <CartProvider>
+          <OrderProvider>
+            <ProductProvider>
+              <UserProvider>
+                <AuthProvider>
+                  <App />
+                </AuthProvider>
+              </UserProvider>
+            </ProductProvider>
+          </OrderProvider>
+        </CartProvider>
+      </SettingsProvider>
     </BrowserRouter>
   </StrictMode>,
 );
