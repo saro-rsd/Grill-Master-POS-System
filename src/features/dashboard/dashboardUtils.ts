@@ -1,6 +1,5 @@
 import type { Order } from "../../types/Order";
 import type { Product } from "../../types/Product";
-import { LOW_STOCK_LIMIT } from "../../util/constants";
 import { isSameDay } from "../../util/dateUtil";
 
 export interface DailySales {
@@ -29,15 +28,19 @@ export function percentChange(
   return Math.round(((current - previous) / previous) * 100);
 }
 
-export function getLowStock(products: Product[]): Product[] {
+export function getLowStock(
+  products: Product[],
+  lowStockLimit: number,
+): Product[] {
   return products
-    .filter((product) => product.stock <= LOW_STOCK_LIMIT)
+    .filter((product) => product.stock <= lowStockLimit)
     .sort((a, b) => a.stock - b.stock);
 }
 
 export function getDashboardStats(
   orders: Order[],
   products: Product[],
+  lowStockLimit: number,
   now = new Date(),
 ) {
   const yesterday = new Date(now);
@@ -55,7 +58,7 @@ export function getDashboardStats(
     salesTrend: percentChange(salesToday, salesBefore),
     ordersTrend: percentChange(today.length, before.length),
     activeOrders: orders.filter((order) => order.status === "pending").length,
-    lowStockCount: getLowStock(products).length,
+    lowStockCount: getLowStock(products, lowStockLimit).length,
   };
 }
 
