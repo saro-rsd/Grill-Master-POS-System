@@ -1,6 +1,6 @@
 import { Pencil, Trash2 } from "lucide-react";
 import type { Product } from "../../types/Product";
-import { LOW_STOCK_LIMIT } from "../../util/constants";
+import { useSettings } from "../../hooks/useSettings";
 import { formatPrice } from "../../util/currency";
 
 interface ProductTableProps {
@@ -16,6 +16,7 @@ export default function ProductTable({
   onDelete,
   onToggle,
 }: ProductTableProps) {
+  const { settings } = useSettings();
   if (products.length === 0) {
     return (
       <div className="rounded-xl border border-line bg-card p-10 text-center text-gray-400">
@@ -39,7 +40,7 @@ export default function ProductTable({
         </thead>
         <tbody>
           {products.map((product) => {
-            const lowStock = product.stock <= LOW_STOCK_LIMIT;
+            const lowStock = product.stock <= settings.lowStockLimit;
 
             return (
               <tr
