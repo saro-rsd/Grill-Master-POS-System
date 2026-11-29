@@ -125,7 +125,7 @@ export default function ReportsView({
       </div>
 
       <div className="grid gap-4 lg:grid-cols-3">
-        {/* the chart has its own 7 / 30 day switch, so it gets every order */}
+        {}
         <SalesChart orders={orders} className="lg:col-span-2" />
         <TopSellingProducts orders={report.completed} />
       </div>
